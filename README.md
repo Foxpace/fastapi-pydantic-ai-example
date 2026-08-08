@@ -2,23 +2,25 @@
 
 Full article here: <http://tomasrepcik.dev/blog/2025/2025-09-07-pydantic-ai-intro/>
 
-A simple FastAPI application demonstrating integration with Pydantic AI using Ollama for local AI model inference.
+A simple FastAPI application demonstrating integration with Pydantic AI using llama.cpp for local AI model inference.
 
 ## Prerequisites
 
 1. **Python 3.13+**: This project requires Python 3.13 or later
-2. **Ollama**: Install and run Ollama locally
+2. **llama.cpp**: Install llama.cpp and download a chat model in GGUF format
 
    ```bash
-   # Install Ollama (macOS) or go to https://ollama.com for other OS
-   brew install ollama
-   
-   # Start Ollama service
-   ollama serve
-   
-   # Pull the gemma3:270m model (or any other model you prefer)
-   ollama pull gemma3:270m
+   # macOS
+   brew install llama.cpp
+
+   # Start llama.cpp's OpenAI-compatible server. Replace the model path.
+   # --alias must match LLAMA_CPP_MODEL below.
+   llama-server -m /path/to/model.gguf --alias local-model --host 127.0.0.1 --port 8080
    ```
+
+   Download a GGUF chat model from a trusted source such as Hugging Face. Add
+   `-ngl 99` to the command when using a supported GPU and you want to offload
+   layers to it.
 
 ## Installation
 
@@ -42,7 +44,7 @@ A simple FastAPI application demonstrating integration with Pydantic AI using Ol
    cp .env.example .env
    
    # Edit .env to match your setup
-   # The default configuration should work if Ollama is running locally
+   # The default configuration should work if llama-server is running locally
    ```
 
 ## Configuration
@@ -50,8 +52,8 @@ A simple FastAPI application demonstrating integration with Pydantic AI using Ol
 The application can be configured via environment variables:
 
 ```bash
-OLLAMA_BASE_URL=http://localhost:11434  # Ollama server URL
-OLLAMA_MODEL=gemma3:270m                # Model name to use
+LLAMA_CPP_BASE_URL=http://localhost:8080/v1  # llama-server OpenAI API URL
+LLAMA_CPP_MODEL=local-model                    # Value passed to --alias
 
 API_HOST=0.0.0.0                        # Server host
 API_PORT=8000                           # Server port

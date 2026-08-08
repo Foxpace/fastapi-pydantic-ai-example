@@ -14,8 +14,8 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting FastAPI application with Pydantic AI")
-    logger.info(f"Using Ollama at: {settings.ollama_base_url}")
-    logger.info(f"Using model: {settings.ollama_model}")
+    logger.info(f"Using llama.cpp at: {settings.llama_cpp_base_url}")
+    logger.info(f"Using model: {settings.llama_cpp_model}")
     yield
     logger.info("Shutting down FastAPI application")
 
@@ -44,7 +44,7 @@ async def ai_response(request: AIRequest):
             message=request.message, system_prompt=request.instructions
         )
 
-        return AIResponse(response=response, model=settings.ollama_model)
+        return AIResponse(response=response, model=settings.llama_cpp_model)
     except Exception as e:
         logger.error(f"AI request failed: {str(e)}")
         raise HTTPException(

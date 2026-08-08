@@ -3,10 +3,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    ollama_base_url: str = Field(
-        default="http://localhost:11434", description="Ollama API base URL"
+    llama_cpp_base_url: str = Field(
+        default="http://localhost:8080/v1",
+        description="llama.cpp OpenAI-compatible API base URL",
     )
-    ollama_model: str = Field(default="gemma3:270m", description="Ollama model to use")
+    llama_cpp_model: str = Field(
+        default="local-model", description="Model alias exposed by llama-server"
+    )
 
     # API Configuration
     api_host: str = Field(default="0.0.0.0", description="API host")
