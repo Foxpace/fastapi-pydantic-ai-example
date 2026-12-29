@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>FastAPI with Pydantic AI</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1">
+      <stop stop-color="#008F7D"/>
+      <stop offset="1" stop-color="#113847"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#tile)"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 32 19 64l20 32M89 32l20 32-20 32"/>
+    <path d="M72 28 45 68h19l-8 32 27-43H64z" stroke="#A8F5DF" fill="#A8F5DF"/>
+  </g>
+</svg>
